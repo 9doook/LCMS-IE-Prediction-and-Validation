@@ -188,3 +188,15 @@ Analyte의 실제 농도는 예측 완료 후 성능 평가에 사용하였다.
 
 - Quantification for non-targeted LC/MS screening without standard substances
 
+## 연구 상세 문서
+
+| 문서 | 내용 |
+|---|---|
+| [전체 연구 진행 과정](docs/project_workflow.md) | 연구 단계 및 전체 분석 흐름 |
+| [연구 진행 및 개선 기록](docs/research_log.md) | 연구 과정에서 발견한 문제와 개선 방법 |
+| [참고문헌 및 데이터 출처](docs/references.md) | 참고 자료 및 사용 라이브러리 |
+| [회귀분석 결과](results/calibration/) | Calibrant 기반 회귀식 및 성능 |
+| [농도 검증 결과](results/concentration/) | Analyte 농도 예측 및 외부 검증 |
+| [오차 분석 결과](results/error_analysis/) | 화합물별 및 매트릭스별 분석 |
+| [연구 결과 시각화](figures/) | 주요 연구 결과 그래프 |
+
