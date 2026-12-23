@@ -200,3 +200,95 @@ Analyte의 실제 농도는 예측 완료 후 성능 평가에 사용하였다.
 | [오차 분석 결과](results/error_analysis/) | 화합물별 및 매트릭스별 분석 |
 | [연구 결과 시각화](figures/) | 주요 연구 결과 그래프 |
 
+
+## 실행 환경 및 실행 방법
+
+### 1. 실행 환경
+
+- Python 3
+- Windows 또는 tkinter를 지원하는 데스크톱 환경
+
+### 2. 필요 라이브러리 설치
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. 농도 검증 코드 실행
+
+저장소의 최상위 폴더에서 다음 명령어를 실행한다.
+
+```bash
+python src/concentration_validation/calibrant_analyte_validation.py
+```
+
+### 4. 입력 데이터 선택
+
+코드 실행 후 나타나는 파일 선택 창에서 다음 CSV 파일을 선택한다.
+
+```text
+data/processed/prediction_external_IE_prediction_result_with conc.csv
+```
+
+### 5. 분석 과정
+
+입력 데이터를 바탕으로 다음 분석 과정이 수행된다.
+
+1. 데이터 읽기 및 필수 변수 확인
+2. 데이터 유효성 검사
+3. Calibrant와 Analyte 분리
+4. 중복 화합물 확인
+5. 실험 응답계수 및 logRF 계산
+6. logIE-logRF 선형 회귀분석
+7. Analyte 농도 예측
+8. 전체 및 독립 검증 성능 평가
+9. 화합물별 및 매트릭스별 오차 분석
+10. 분석 결과 및 그래프 저장
+
+### 6. 결과 확인
+
+현재 코드는 선택한 입력 CSV와 동일한 폴더에 분석 결과를 저장한다.
+
+기존 입력 데이터 및 결과 파일을 보존하기 위해 별도의 실행 폴더에 입력 CSV를 복사한 후 실행하는 것을 권장한다.
+
+본 저장소에서 재실행할 수 있는 범위는 농도 예측 및 검증 단계이다. 이온화 효율 예측 모델의 학습 과정 전체를 재현하기 위한 코드는 현재 포함되어 있지 않다.
+
+기존 연구 수행 당시의 정확한 라이브러리 버전은 확인되지 않았다.
+
+
+
+## 저장소 구조
+
+```text
+LCMS-IE-Prediction-and-Validation/
+├── README.md
+├── .gitignore
+├── requirements.txt
+│
+├── src/
+│   └── concentration_validation/
+│       └── calibrant_analyte_validation.py
+│
+├── data/
+│   └── processed/
+│
+├── results/
+│   ├── calibration/
+│   ├── concentration/
+│   └── error_analysis/
+│
+├── figures/
+│
+└── docs/
+    ├── project_workflow.md
+    ├── research_log.md
+    └── references.md
+```
+
+| 디렉터리 | 설명 |
+|---|---|
+| src | 농도 예측 및 검증 Python 코드 |
+| data | 농도 검증용 입력 데이터 |
+| results | 회귀분석, 농도 예측 및 오차 분석 결과 |
+| figures | 연구 결과 시각화 |
+| docs | 연구 진행 과정, 개선 기록 및 참고문헌 |
