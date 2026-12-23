@@ -118,12 +118,31 @@ Analyte의 실제 농도는 예측 완료 후 성능 평가에 사용하였다.
 | 2배 오차 이내 비율 | 46.30% |
 | 3배 오차 이내 비율 | 65.12% |
 
+
 ### 5.3 결과 시각화
 
-- Calibrant의 logIE–logRF 회귀 그래프
-- 실제 농도와 예측 농도 비교 그래프
-- 화합물별 중앙값 Fold Error 그래프
-- 매트릭스별 예측 성능 비교
+#### 1. Calibrant 기반 logIE–logRF 회귀분석
+
+![Calibrant Regression](figures/calibrant_logIE_vs_logRF.png)
+
+22종 Calibrant의 132개 관측값을 활용하여 선형 회귀식을 구축하였으며, R²는 0.7692로 나타났다.
+
+#### 2. 실제 농도와 예측 농도 비교
+
+![Concentration Prediction](figures/analyte_actual_vs_predicted_concentration.png)
+
+예측 응답계수와 실측 Peak Area를 활용하여 농도를 추정하였다. 최종 독립 검증에서 로그 농도 R²는 0.6129로 나타났다.
+
+#### 3. 화합물별 농도 예측 오차
+
+![Compound Fold Error](figures/compound별%20median_fold_error.png)
+
+화합물별 중앙값 Fold Error를 비교하여 예측 성능의 차이와 반정량분석의 적용 한계를 확인하였다.
+
+[전체 시각화 결과 확인](figures/)
+
+
+
 
 ## 6. 연구 과정에서의 개선 사항
 
