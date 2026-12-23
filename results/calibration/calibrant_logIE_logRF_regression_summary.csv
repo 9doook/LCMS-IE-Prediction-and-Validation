@@ -1,0 +1,20 @@
+﻿item,value
+input_file,prediction_external_IE_prediction_result_with conc.csv
+calibration_definition,type == calibrant
+validation_definition,type == analyte
+logRF_definition,RF = Area / Concentration
+log_base,10
+calibrant_row_N,132
+analyte_row_N,2338
+calibrant_unique_compounds,22
+analyte_unique_compounds,34
+calibrant_analyte_overlap_compound_N,1
+overlap_compounds,tetraconazole
+slope,0.7360982118212837
+intercept,10.950733599405908
+regression_equation,predicted_logRF = 0.73609821 * predicted_logIE + 10.95073360
+calibrant_logIE_min,0.512941198
+calibrant_logIE_max,5.876190878
+calibrant_regression_R2,0.769183129053254
+calibrant_regression_RMSE,0.6831180628874425
+calibrant_regression_MAE,0.558084431951613
